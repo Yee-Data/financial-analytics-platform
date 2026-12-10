@@ -1,0 +1,26 @@
+﻿ticker,fiscal_year,metric,expected_value,currency,source_section
+AAPL,2025,revenue,416161000000,USD,Consolidated Statements of Operations
+AAPL,2025,operating_income,133050000000,USD,Consolidated Statements of Operations
+AAPL,2025,net_income,112010000000,USD,Consolidated Statements of Operations
+AAPL,2025,operating_cash_flow,111482000000,USD,Consolidated Statements of Cash Flows
+AAPL,2025,capital_expenditure,12715000000,USD,Consolidated Statements of Cash Flows
+MSFT,2025,revenue,281724000000,USD,Income Statements
+MSFT,2025,operating_income,128528000000,USD,Income Statements
+MSFT,2025,net_income,101832000000,USD,Income Statements
+MSFT,2025,operating_cash_flow,136162000000,USD,Cash Flows Statements
+MSFT,2025,capital_expenditure,64551000000,USD,Cash Flows Statements
+NVDA,2025,revenue,130497000000,USD,Fiscal Year 2025 Summary
+NVDA,2025,operating_income,81453000000,USD,Fiscal Year 2025 Summary
+NVDA,2025,net_income,72880000000,USD,Fiscal Year 2025 Summary
+NVDA,2025,operating_cash_flow,64089000000,USD,Consolidated Statements of Cash Flows
+NVDA,2025,capital_expenditure,3236000000,USD,Consolidated Statements of Cash Flows
+AMZN,2025,revenue,716924000000,USD,Consolidated Statements of Operations
+AMZN,2025,operating_income,79975000000,USD,Consolidated Statements of Operations
+AMZN,2025,net_income,77670000000,USD,Consolidated Statements of Operations
+AMZN,2025,operating_cash_flow,139514000000,USD,Liquidity and Capital Resources
+AMZN,2025,capital_expenditure,131819000000,USD,Consolidated Statements of Cash Flows
+GOOGL,2025,revenue,402836000000,USD,Consolidated Statements of Income
+GOOGL,2025,operating_income,129039000000,USD,Consolidated Statements of Income
+GOOGL,2025,net_income,132170000000,USD,Consolidated Statements of Income
+GOOGL,2025,operating_cash_flow,164713000000,USD,Consolidated Statements of Cash Flows
+GOOGL,2025,capital_expenditure,91447000000,USD,Consolidated Statements of Cash Flows

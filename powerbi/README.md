@@ -69,3 +69,22 @@ Rule-based financial risk classifications, triggered risk indicators, assessment
 - Risk classifications are rule-based analytical indicators, not credit ratings or investment recommendations.
 - FY2021 has incomplete year-over-year assessment coverage.
 - Historical financial restatements are outside the current project scope.
+
+
+## Dashboard Previews
+
+### Executive Overview
+
+![Executive Overview](screenshots/01_executive_overview.png)
+
+### Growth & Profitability
+
+![Growth and Profitability](screenshots/02_growth_profitability.png)
+
+### Cash Flow & Competitive Benchmarking
+
+![Cash Flow and Benchmarking](screenshots/03_cashflow_benchmarking.png)
+
+### Financial Risk Monitoring
+
+![Financial Risk Monitoring](screenshots/04_financial_risk_monitoring.png)

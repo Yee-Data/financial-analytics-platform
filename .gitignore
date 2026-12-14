@@ -43,3 +43,13 @@ logs/
 # Generated financial analytics outputs
 data/staging/
 
+# Generated RAG datasets
+data/processed/
+
+# Local model artifacts
+*.safetensors
+*.gguf
+
+# Temporary files
+*.tmp
+*.bak

@@ -1,0 +1,24 @@
+EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
+
+EMBEDDING_DIMENSIONS = 384
+
+EMBEDDING_DEVICE = "cpu"
+
+MODEL_MAX_TOKENS = 512
+
+CHUNK_MAX_TOKENS = 384
+
+CHUNK_OVERLAP_TOKENS = 64
+
+LLM_MODEL = "qwen2.5:7b"
+
+EMBEDDING_BATCH_SIZE = 8
+
+EMBEDDING_NORMALIZE = True
+
+EMBEDDING_VERSION = "1.0.0"
+
+QUERY_INSTRUCTION = (
+    "Represent this sentence for searching "
+    "relevant passages: "
+)

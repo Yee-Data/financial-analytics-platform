@@ -1,0 +1,475 @@
+
+// ============================================================
+// AI-POWERED FINANCIAL & BUSINESS PERFORMANCE ANALYTICS
+// File: powerbi/dax/financial_measures.dax
+// Dataset: SEC EDGAR 10-K Annual Filings
+// Coverage: AAPL, AMZN, GOOGL, MSFT, NVDA
+// Fiscal Years: 2021-2025
+// Currency: USD
+// Total Measures: 32
+// ============================================================
+
+
+// ============================================================
+// SECTION 1: CORE FINANCIAL MEASURES
+// ============================================================
+
+// 01. Total Revenue
+
+Total Revenue =
+SUM(FinancialPerformance[revenue])
+
+
+// 02. Total Operating Income
+
+Total Operating Income =
+SUM(FinancialPerformance[operating_income])
+
+
+// 03. Total Net Income
+
+Total Net Income =
+SUM(FinancialPerformance[net_income])
+
+
+// 04. Total Operating Cash Flow
+
+Total Operating Cash Flow =
+SUM(FinancialPerformance[operating_cash_flow])
+
+
+// 05. Total Capital Expenditure
+// Capital expenditure is stored as positive gross spending.
+
+Total Capital Expenditure =
+SUM(FinancialPerformance[capital_expenditure])
+
+
+// 06. Total Free Cash Flow
+// Standardized FCF = Operating Cash Flow - Gross CapEx.
+
+Total Free Cash Flow =
+[Total Operating Cash Flow] - [Total Capital Expenditure]
+
+
+// ============================================================
+// SECTION 2: PROFITABILITY AND FINANCIAL EFFICIENCY
+// ============================================================
+
+// 07. Operating Margin %
+
+Operating Margin % =
+DIVIDE(
+    [Total Operating Income],
+    [Total Revenue]
+)
+
+
+// 08. Net Profit Margin %
+
+Net Profit Margin % =
+DIVIDE(
+    [Total Net Income],
+    [Total Revenue]
+)
+
+
+// 09. Free Cash Flow Margin %
+
+Free Cash Flow Margin % =
+DIVIDE(
+    [Total Free Cash Flow],
+    [Total Revenue]
+)
+
+
+// 10. Operating Cash Flow Margin %
+
+Operating Cash Flow Margin % =
+DIVIDE(
+    [Total Operating Cash Flow],
+    [Total Revenue]
+)
+
+
+// 11. CapEx Intensity %
+
+CapEx Intensity % =
+DIVIDE(
+    [Total Capital Expenditure],
+    [Total Revenue]
+)
+
+
+// 12. Cash Conversion Ratio
+// Returns blank when net income is zero or negative.
+
+Cash Conversion Ratio =
+IF(
+    [Total Net Income] > 0,
+    DIVIDE(
+        [Total Operating Cash Flow],
+        [Total Net Income]
+    ),
+    BLANK()
+)
+
+
+// ============================================================
+// SECTION 3: YEAR-OVER-YEAR GROWTH ANALYSIS
+// ============================================================
+
+// 13. Previous Year Revenue
+// Preserves company filters while changing the fiscal year.
+
+Previous Year Revenue =
+VAR CurrentYear =
+    SELECTEDVALUE(DimFiscalYear[fiscal_year])
+RETURN
+    IF(
+        NOT ISBLANK(CurrentYear),
+        CALCULATE(
+            [Total Revenue],
+            REMOVEFILTERS(DimFiscalYear),
+            DimFiscalYear[fiscal_year] = CurrentYear - 1
+        ),
+        BLANK()
+    )
+
+
+// 14. Revenue Growth %
+// Prevents missing current-year data from appearing as -100%.
+
+Revenue Growth % =
+VAR CurrentRevenue =
+    [Total Revenue]
+VAR PreviousRevenue =
+    [Previous Year Revenue]
+RETURN
+    IF(
+        NOT ISBLANK(CurrentRevenue)
+            && PreviousRevenue > 0,
+        DIVIDE(
+            CurrentRevenue - PreviousRevenue,
+            PreviousRevenue
+        ),
+        BLANK()
+    )
+
+
+// 15. Previous Year Operating Income
+
+Previous Year Operating Income =
+VAR CurrentYear =
+    SELECTEDVALUE(DimFiscalYear[fiscal_year])
+RETURN
+    IF(
+        NOT ISBLANK(CurrentYear),
+        CALCULATE(
+            [Total Operating Income],
+            REMOVEFILTERS(DimFiscalYear),
+            DimFiscalYear[fiscal_year] = CurrentYear - 1
+        ),
+        BLANK()
+    )
+
+
+// 16. Operating Income Growth %
+
+Operating Income Growth % =
+VAR CurrentIncome =
+    [Total Operating Income]
+VAR PreviousIncome =
+    [Previous Year Operating Income]
+RETURN
+    IF(
+        NOT ISBLANK(CurrentIncome)
+            && PreviousIncome > 0,
+        DIVIDE(
+            CurrentIncome - PreviousIncome,
+            PreviousIncome
+        ),
+        BLANK()
+    )
+
+
+// 17. Previous Year Net Income
+
+Previous Year Net Income =
+VAR CurrentYear =
+    SELECTEDVALUE(DimFiscalYear[fiscal_year])
+RETURN
+    IF(
+        NOT ISBLANK(CurrentYear),
+        CALCULATE(
+            [Total Net Income],
+            REMOVEFILTERS(DimFiscalYear),
+            DimFiscalYear[fiscal_year] = CurrentYear - 1
+        ),
+        BLANK()
+    )
+
+
+// 18. Net Income Growth %
+
+Net Income Growth % =
+VAR CurrentIncome =
+    [Total Net Income]
+VAR PreviousIncome =
+    [Previous Year Net Income]
+RETURN
+    IF(
+        NOT ISBLANK(CurrentIncome)
+            && PreviousIncome > 0,
+        DIVIDE(
+            CurrentIncome - PreviousIncome,
+            PreviousIncome
+        ),
+        BLANK()
+    )
+
+
+// ============================================================
+// SECTION 4: COMPOUND ANNUAL GROWTH RATE
+// Fixed analysis period: FY2021-FY2025
+// Number of annual growth periods: 4
+// Company filters are preserved.
+// Fiscal year slicer filters are removed.
+// ============================================================
+
+// 19. Revenue CAGR %
+
+Revenue CAGR % =
+VAR StartRevenue =
+    CALCULATE(
+        [Total Revenue],
+        REMOVEFILTERS(DimFiscalYear),
+        DimFiscalYear[fiscal_year] = 2021
+    )
+VAR EndRevenue =
+    CALCULATE(
+        [Total Revenue],
+        REMOVEFILTERS(DimFiscalYear),
+        DimFiscalYear[fiscal_year] = 2025
+    )
+RETURN
+    IF(
+        StartRevenue > 0
+            && EndRevenue > 0,
+        POWER(
+            DIVIDE(EndRevenue, StartRevenue),
+            1.0 / 4
+        ) - 1,
+        BLANK()
+    )
+
+
+// 20. Operating Income CAGR %
+
+Operating Income CAGR % =
+VAR StartIncome =
+    CALCULATE(
+        [Total Operating Income],
+        REMOVEFILTERS(DimFiscalYear),
+        DimFiscalYear[fiscal_year] = 2021
+    )
+VAR EndIncome =
+    CALCULATE(
+        [Total Operating Income],
+        REMOVEFILTERS(DimFiscalYear),
+        DimFiscalYear[fiscal_year] = 2025
+    )
+RETURN
+    IF(
+        StartIncome > 0
+            && EndIncome > 0,
+        POWER(
+            DIVIDE(EndIncome, StartIncome),
+            1.0 / 4
+        ) - 1,
+        BLANK()
+    )
+
+
+// ============================================================
+// SECTION 5: COMPETITIVE BENCHMARKING
+// Rankings are calculated within the selected peer group.
+// Dense ranking assigns equal ranks to tied values.
+// ============================================================
+
+// 21. Revenue Rank
+
+Revenue Rank =
+IF(
+    HASONEVALUE(DimCompany[ticker])
+        && HASONEVALUE(DimFiscalYear[fiscal_year]),
+    RANKX(
+        ALLSELECTED(DimCompany),
+        [Total Revenue],
+        ,
+        DESC,
+        DENSE
+    ),
+    BLANK()
+)
+
+
+// 22. Operating Margin Rank
+// Rounding reduces floating-point comparison issues.
+
+Operating Margin Rank =
+IF(
+    HASONEVALUE(DimCompany[ticker])
+        && HASONEVALUE(DimFiscalYear[fiscal_year]),
+    RANKX(
+        ALLSELECTED(DimCompany),
+        ROUND([Operating Margin %], 8),
+        ROUND([Operating Margin %], 8),
+        DESC,
+        DENSE
+    ),
+    BLANK()
+)
+
+
+// 23. Free Cash Flow Rank
+
+Free Cash Flow Rank =
+IF(
+    HASONEVALUE(DimCompany[ticker])
+        && HASONEVALUE(DimFiscalYear[fiscal_year]),
+    RANKX(
+        ALLSELECTED(DimCompany),
+        [Total Free Cash Flow],
+        ,
+        DESC,
+        DENSE
+    ),
+    BLANK()
+)
+
+
+// ============================================================
+// SECTION 6: RECORD COUNTS AND FINANCIAL RISK MONITORING
+// Risk classifications originate from PostgreSQL.
+// Exceptional growth is excluded from risk severity counts.
+// ============================================================
+
+// 24. Company Count
+
+Company Count =
+DISTINCTCOUNT(FinancialPerformance[company_id])
+
+
+// 25. Financial Record Count
+
+Financial Record Count =
+COUNTROWS(FinancialPerformance)
+
+
+// 26. Total Risk Flags
+
+Total Risk Flags =
+SUM(FinancialPerformance[risk_flag_count])
+
+
+// 27. High Risk Records
+
+High Risk Records =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(FinancialPerformance),
+        KEEPFILTERS(
+            FinancialPerformance[risk_level] = "HIGH"
+        )
+    ),
+    0
+)
+
+
+// 28. Moderate Risk Records
+
+Moderate Risk Records =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(FinancialPerformance),
+        KEEPFILTERS(
+            FinancialPerformance[risk_level] = "MODERATE"
+        )
+    ),
+    0
+)
+
+
+// 29. Negative FCF Records
+
+Negative FCF Records =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(FinancialPerformance),
+        KEEPFILTERS(
+            FinancialPerformance[negative_fcf_flag] = TRUE()
+        )
+    ),
+    0
+)
+
+
+// 30. Risk Assessment Coverage %
+// Seven severity-related rules per financial record.
+// Exceptional growth is an informational indicator.
+
+Risk Assessment Coverage % =
+DIVIDE(
+    SUM(FinancialPerformance[evaluated_risk_rules]),
+    [Financial Record Count] * 7
+)
+
+
+// ============================================================
+// SECTION 7: RISK PRESENTATION AND MARGIN CHANGE
+// ============================================================
+
+// 31. Risk Level Color
+// Used for field-value conditional formatting.
+
+Risk Level Color =
+SWITCH(
+    SELECTEDVALUE(FinancialPerformance[risk_level]),
+    "HIGH", "#FECACA",
+    "MODERATE", "#FEF3C7",
+    "LOW", "#DCFCE7",
+    "INSUFFICIENT DATA", "#E2E8F0",
+    "#FFFFFF"
+)
+
+
+// 32. Operating Margin Change PP
+// Expresses the annual change in percentage points,
+// rather than relative percentage growth.
+
+Operating Margin Change PP =
+VAR CurrentYear =
+    SELECTEDVALUE(DimFiscalYear[fiscal_year])
+VAR CurrentMargin =
+    [Operating Margin %]
+VAR PreviousMargin =
+    CALCULATE(
+        [Operating Margin %],
+        REMOVEFILTERS(DimFiscalYear),
+        DimFiscalYear[fiscal_year] = CurrentYear - 1
+    )
+RETURN
+    IF(
+        NOT ISBLANK(CurrentYear)
+            && NOT ISBLANK(CurrentMargin)
+            && NOT ISBLANK(PreviousMargin),
+        (CurrentMargin - PreviousMargin) * 100,
+        BLANK()
+    )
+
+
+// ============================================================
+// END OF FINANCIAL MEASURES
+// Total: 32 DAX measures
+// ============================================================

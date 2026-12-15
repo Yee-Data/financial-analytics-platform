@@ -22,3 +22,14 @@ QUERY_INSTRUCTION = (
     "Represent this sentence for searching "
     "relevant passages: "
 )
+
+# Retrieval configuration
+
+HNSW_EF_SEARCH = 40
+
+VECTOR_TOP_K = 10
+
+KEYWORD_TOP_K = 10
+
+FILTERED_VECTOR_SEARCH_MODE = "exact"
+

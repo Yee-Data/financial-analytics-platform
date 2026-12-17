@@ -1,0 +1,327 @@
+[
+  {
+    "question_id": "RQ001",
+    "category": "business_strategy",
+    "request": {
+      "query": "How does Apple generate revenue from its products and services?",
+      "filters": {
+        "ticker": "AAPL",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ002",
+    "category": "business_strategy",
+    "request": {
+      "query": "What are Microsoft's primary business segments and revenue drivers?",
+      "filters": {
+        "ticker": "MSFT",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ003",
+    "category": "business_strategy",
+    "request": {
+      "query": "How does NVIDIA's accelerated computing business create value?",
+      "filters": {
+        "ticker": "NVDA",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ004",
+    "category": "business_strategy",
+    "request": {
+      "query": "What role does AWS play in Amazon's business model?",
+      "filters": {
+        "ticker": "AMZN",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ005",
+    "category": "business_strategy",
+    "request": {
+      "query": "How does Alphabet monetize its advertising business?",
+      "filters": {
+        "ticker": "GOOGL",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ006",
+    "category": "financial_performance",
+    "request": {
+      "query": "What factors contributed to changes in Apple's net sales?",
+      "filters": {
+        "ticker": "AAPL",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ007",
+    "category": "financial_performance",
+    "request": {
+      "query": "What drove Microsoft's cloud revenue growth?",
+      "filters": {
+        "ticker": "MSFT",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ008",
+    "category": "financial_performance",
+    "request": {
+      "query": "What factors contributed to NVIDIA's Data Center revenue growth?",
+      "filters": {
+        "ticker": "NVDA",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ009",
+    "category": "financial_performance",
+    "request": {
+      "query": "What factors influenced Amazon's operating income?",
+      "filters": {
+        "ticker": "AMZN",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ010",
+    "category": "financial_performance",
+    "request": {
+      "query": "What drove changes in Alphabet's advertising revenue?",
+      "filters": {
+        "ticker": "GOOGL",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ011",
+    "category": "risk_factors",
+    "request": {
+      "query": "What supply chain and manufacturing risks does Apple face?",
+      "filters": {
+        "ticker": "AAPL",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ012",
+    "category": "risk_factors",
+    "request": {
+      "query": "What cybersecurity risks does Microsoft face?",
+      "filters": {
+        "ticker": "MSFT",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ013",
+    "category": "risk_factors",
+    "request": {
+      "query": "How do export controls affect NVIDIA's business?",
+      "filters": {
+        "ticker": "NVDA",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ014",
+    "category": "risk_factors",
+    "request": {
+      "query": "What regulatory and legal risks does Amazon face?",
+      "filters": {
+        "ticker": "AMZN",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ015",
+    "category": "risk_factors",
+    "request": {
+      "query": "What antitrust and regulatory risks does Alphabet disclose?",
+      "filters": {
+        "ticker": "GOOGL",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ016",
+    "category": "cash_flow_and_investment",
+    "request": {
+      "query": "What are Apple's major uses of cash and capital resources?",
+      "filters": {
+        "ticker": "AAPL",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ017",
+    "category": "cash_flow_and_investment",
+    "request": {
+      "query": "What drives Microsoft's investment in cloud infrastructure and data centers?",
+      "filters": {
+        "ticker": "MSFT",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ018",
+    "category": "cash_flow_and_investment",
+    "request": {
+      "query": "What are NVIDIA's major capital investment priorities?",
+      "filters": {
+        "ticker": "NVDA",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ019",
+    "category": "cash_flow_and_investment",
+    "request": {
+      "query": "What drives Amazon's capital expenditure requirements?",
+      "filters": {
+        "ticker": "AMZN",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ020",
+    "category": "cash_flow_and_investment",
+    "request": {
+      "query": "Why is Alphabet investing in technical infrastructure?",
+      "filters": {
+        "ticker": "GOOGL",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ021",
+    "category": "competitive_and_market_conditions",
+    "request": {
+      "query": "What competitive pressures affect Apple's products and services?",
+      "filters": {
+        "ticker": "AAPL",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ022",
+    "category": "competitive_and_market_conditions",
+    "request": {
+      "query": "What competitive challenges does Microsoft's cloud business face?",
+      "filters": {
+        "ticker": "MSFT",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ023",
+    "category": "competitive_and_market_conditions",
+    "request": {
+      "query": "What competitive risks affect NVIDIA's semiconductor business?",
+      "filters": {
+        "ticker": "NVDA",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ024",
+    "category": "competitive_and_market_conditions",
+    "request": {
+      "query": "How does competition affect Amazon's retail and cloud businesses?",
+      "filters": {
+        "ticker": "AMZN",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  },
+  {
+    "question_id": "RQ025",
+    "category": "competitive_and_market_conditions",
+    "request": {
+      "query": "What competitive threats affect Alphabet's search business?",
+      "filters": {
+        "ticker": "GOOGL",
+        "fiscal_year": 2025,
+        "section": null
+      },
+      "top_k": 5
+    }
+  }
+]

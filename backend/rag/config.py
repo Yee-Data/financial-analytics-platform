@@ -33,3 +33,12 @@ KEYWORD_TOP_K = 10
 
 FILTERED_VECTOR_SEARCH_MODE = "exact"
 
+# Hybrid retrieval configuration
+
+RRF_K = 60
+
+HYBRID_TOP_K = 5
+
+MAX_RETRIEVAL_TOP_K = 40
+
+MAX_QUERY_LENGTH = 2000

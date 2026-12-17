@@ -1,94 +1,168 @@
-# Backend setup
+# Backend Setup — Financial Document Copilot
 
-This project uses a separate Python + FastAPI backend because the server is responsible for AI and document-processing work, not just basic web CRUD. Python gives us the strongest ecosystem for ingestion, chunking, embeddings, retrieval, evaluation, and LLM workflows. Keeping this logic behind a dedicated API also keeps the frontend focused on the user experience while the backend owns data access, orchestration, and grounding.
+## 1. Prerequisites
 
-## Init (from empty `backend/`)
+- Python 3.12+
+- uv
+- PostgreSQL or Supabase PostgreSQL with pgvector support
+- Ollama
+- Access to the SEC EDGAR filing corpus
 
-```bash
+The backend uses locally generated BGE embeddings and the Qwen 2.5 7B model running through Ollama.
+
+## 2. Install dependencies
+
+From the repository root:
+
+```powershell
 cd backend
 uv sync
-uv add fastapi uvicorn pydantic pydantic-settings httpx structlog openai supabase pydantic-ai sqlalchemy alembic "psycopg[binary]" pgvector
-uv add --dev pytest ruff
 ```
 
-## Database migrations
+The repository already contains `pyproject.toml` and `uv.lock`. Do not initialize another Python project or install the legacy starter-project dependencies.
 
-Alembic owns database schema changes for this project. SQLAlchemy models describe the app tables, and Alembic migrations apply those changes to Supabase Postgres.
+## 3. Configure the environment
 
-Initialize Alembic once from `backend/`:
+Use `backend/.env.example` as a reference to configure a local `.env` file.
 
-```bash
-uv run alembic init alembic
+Do not overwrite an existing working `.env` file or expose database credentials.
+
+The financial warehouse and RAG pipeline require appropriate PostgreSQL connection settings, including:
+
+```env
+DATABASE_URL=<authorized-database-connection-url>
+RAG_WRITER_DATABASE_URL=<restricted-writer-connection-url>
+RAG_READER_DATABASE_URL=<restricted-reader-connection-url>
 ```
 
-Configure `alembic/env.py` to import the app's SQLAlchemy metadata and read the direct database URL from `app.config.settings`. Use the direct/session Supabase database connection, not the transaction pooler URL, for migrations.
+The example environment file also contains settings inherited from the original starter repository. Configure those only if required by the implemented code.
 
-Create a migration after changing SQLAlchemy models:
+## 4. Create the structured financial warehouse
 
-```bash
-uv run alembic revision --autogenerate -m "add document tables"
+Schema migrations are maintained under:
+
+```text
+backend/migrations/versions/
 ```
 
-Always review the generated migration. Add explicit operations for Supabase/Postgres features that autogenerate cannot reliably infer:
+For a new database, using an authorized migration connection, the intended command is:
 
-- `create extension if not exists vector`
-- `vector(1536)` columns
-- generated `tsvector` columns
-- HNSW and GIN indexes
-- RLS enablement and policies
-
-Apply migrations:
-
-```bash
+```powershell
 uv run alembic upgrade head
 ```
 
-## Run
+This assumes the repository's Alembic configuration and database privileges are correctly configured.
 
-```bash
-cd backend
-uv sync
-uv run alembic upgrade head
-uv run uvicorn app.main:app --reload
+The migration history includes the financial warehouse, base financial view, KPI view, company rankings view and financial risk monitoring view.
+
+## 5. Configure the RAG database
+
+The RAG schema scripts are stored in:
+
+```text
+backend/sql/rag/
 ```
 
-## Imports (`from app...`)
+Apply the reviewed scripts in the following order using an authorized database administration connection:
 
-`backend/app` is installed as an editable package by `uv sync`, so `from app...` imports work from uvicorn, direct Python execution, tests, and Jupyter kernels that use the backend venv.
+1. `01_create_rag_schema.sql`
+2. `02_rag_access_controls.sql`
+3. `03_create_retrieval_indexes.sql`
 
-The `[build-system]` and `[tool.hatch.build.targets.wheel]` sections in `backend/pyproject.toml` tell uv how to install the local `app/` package. Without that package install, imports depend on the current working directory or a manually configured `PYTHONPATH`, which is fragile in notebooks and IDE run buttons.
+The original development environment applied the RAG schema through the Supabase SQL Editor because administrator authentication through Python was unresolved.
 
-Preferred API server command:
+Review role creation, password configuration, grants and script prerequisites before executing these scripts on a new database.
 
-```bash
-cd backend
-uv run uvicorn app.main:app --reload
-```
+Use dedicated writer credentials for ingestion and read-only credentials for retrieval.
 
-Direct file execution also works:
+## 6. Populate the financial corpus
 
-```bash
-cd backend
-uv run python app/main.py
-```
+Download SEC annual filings using the existing downloader:
 
-For Jupyter, install and select the backend kernel:
-
-```bash
-cd backend
-uv run python -m ipykernel install --user --name document-copilot-backend --display-name "Document Copilot Backend"
-```
-
-Then notebooks can import backend modules:
-
-```python
-from app.config import settings
-```
-
-## Sample SEC data
-
-From the repo root (stdlib-only script, no backend env needed):
-
-```bash
+```powershell
 uv run data/download.py
 ```
+
+Run this command from the repository root.
+
+The evaluated corpus contains 25 SEC 10-K filings covering five companies for fiscal years 2021–2025. Ensure the downloader selects this same period if reproducing the existing evaluation.
+
+The repository contains the following pipeline scripts:
+
+| Script | Purpose |
+|---|---|
+| batch_extract.py | Extract structured financial data |
+| load_warehouse.py | Load financial analytics records |
+| batch_narrative.py | Extract financial narratives |
+| batch_chunk.py | Generate searchable text passages |
+| batch_embeddings.py | Generate local embeddings |
+| validate_embeddings.py | Validate embedding artifacts |
+| load_rag_corpus.py | Load narrative documents and vectors |
+
+The intended dependency sequence is financial extraction and warehouse loading, followed by narrative extraction, chunking, embedding generation, validation and RAG corpus ingestion.
+
+A fresh-database replay of the entire sequence has not yet been independently verified. Review each script's input paths, arguments and prerequisites before executing it.
+
+Do not rerun the full ingestion procedure against a working database solely to start the application.
+
+## 7. Run Ollama
+
+Ensure Ollama is installed and running.
+
+Download the configured generation model if it is not already available:
+
+```powershell
+ollama pull qwen2.5:7b
+```
+
+The embedding configuration uses `BAAI/bge-small-en-v1.5` through Sentence Transformers.
+
+Model configuration is maintained in:
+
+```text
+backend/rag/config.py
+```
+
+## 8. Start FastAPI
+
+From the backend directory:
+
+```powershell
+uv run uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
+The API is intended for local development.
+
+- Health endpoint: http://127.0.0.1:8000/health
+- Swagger documentation: http://127.0.0.1:8000/docs
+- Financial endpoint: POST /api/v1/financial/ask
+
+The health endpoint indicates application availability. It does not perform database or model readiness verification.
+
+Public deployment requires additional authentication, authorization and security hardening.
+
+## 9. Automated verification
+
+Run:
+
+```powershell
+uv run pytest -q
+```
+
+The validated implementation passed 187 automated tests.
+
+With the populated database and Ollama available, run:
+
+```powershell
+uv run python -m scripts.evaluate_financial_answers
+```
+
+The recorded optimized benchmark achieved all 30 expected question outcomes.
+
+## 10. Known reproduction limitations
+
+- Fresh-database setup has not been independently tested end to end.
+- Administrator authentication through Python was unresolved at the RAG warehouse milestone.
+- RAG schema initialization used manual SQL execution.
+- Changed-corpus deletion and stale-chunk cleanup remain unimplemented.
+- Downloaded filings and generated artifacts are not included in version control.

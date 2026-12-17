@@ -163,7 +163,7 @@ Exact filtered retrieval uses a materialized candidate set before cosine similar
 | Unfiltered semantic retrieval | HNSW |
 | Metadata-filtered semantic retrieval | Exact cosine similarity |
 | Keyword retrieval | GIN full-text search |
-| Hybrid retrieval | Planned Reciprocal Rank Fusion |
+| Hybrid retrieval | Implemented Reciprocal Rank Fusion |
 
 ## 13. Reproducibility
 

@@ -1,29 +1,38 @@
-# Frontend setup
+# Frontend Setup
 
-This project uses a Vite + React SPA because the frontend is an internal tool that mainly needs fast iteration, authenticated app flows, and a clean connection to the FastAPI backend. We do not need the extra server-rendering, SEO, or full-stack routing features that Next.js is optimized for.
+The application uses React, TypeScript, Vite and npm.
 
-## Init (from empty `frontend/`)
+## Install dependencies
 
-```bash
+From the repository root:
+
+```powershell
 cd frontend
-pnpm create vite . --template react-ts
-pnpm install
-pnpm add react-router-dom @supabase/supabase-js
-pnpm add -D tailwindcss @tailwindcss/vite
-pnpm dlx shadcn@latest init
+npm ci
 ```
 
-## Run
+## Start development server
 
-```bash
-cd frontend
-pnpm install
-pnpm dev
+Ensure FastAPI is running on port 8000.
+
+```powershell
+npm run dev
 ```
 
-## Check
+Open http://127.0.0.1:5173.
 
-```bash
-pnpm tsc --noEmit
-pnpm lint
+The Vite development proxy forwards API and health
+requests to the backend.
+
+## Build and validate
+
+```powershell
+npm run build
+npm run lint
 ```
+
+Both commands completed successfully during project
+validation.
+
+The development proxy is not a production deployment
+configuration. The application remains local-only.

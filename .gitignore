@@ -52,4 +52,14 @@ data/processed/
 
 # Temporary files
 *.tmp
+*.bakcd ..
+
+# Local diagnostics
+/backend/microsoft_diagnostic.txt
+
+# Generated evaluation runs
+/data/evaluation/answer_runs/
+/data/evaluation/retrieval_runs.jsonl
+
+# Local backup files
 *.bak

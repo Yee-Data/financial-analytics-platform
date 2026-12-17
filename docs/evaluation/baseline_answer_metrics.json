@@ -1,0 +1,19 @@
+{
+    "total_questions": 30,
+    "positive_questions": 25,
+    "negative_questions": 5,
+    "approved_answers": 24,
+    "blocked_answers": 0,
+    "abstentions": 6,
+    "execution_errors": 0,
+    "positive_gate_pass_rate": 0.96,
+    "negative_abstention_accuracy": 1.0,
+    "citation_evaluable_answers": 24,
+    "citation_validity_rate": 1.0,
+    "numeric_checks": 19,
+    "numeric_passed": 19,
+    "numeric_grounding_rate": 1.0,
+    "positive_latency_samples": 25,
+    "median_positive_latency_ms": 13695.793499995489,
+    "p95_positive_latency_ms": 18976.777600008063
+}

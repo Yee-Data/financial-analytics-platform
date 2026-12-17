@@ -127,3 +127,95 @@ def test_empty_answer():
 
     assert not result.approved
     assert result.status == "FAILED"
+
+def test_mixed_abstention_with_citations():
+
+    answer = (
+        f"{INSUFFICIENT_EVIDENCE_MESSAGE}\n\n"
+        "The requested metric is unavailable [S1]."
+    )
+
+    result = evaluate_answer_quality(
+        answer,
+        make_context(),
+    )
+
+    assert not result.approved
+    assert result.status == "FAILED"
+
+    assert (
+        "MIXED_ABSTENTION_RESPONSE"
+        in result.errors
+    )
+
+
+def test_mixed_abstention_after_claim():
+
+    answer = (
+        "Networking revenue grew 51% [S1].\n\n"
+        f"{INSUFFICIENT_EVIDENCE_MESSAGE}"
+    )
+
+    result = evaluate_answer_quality(
+        answer,
+        make_context(),
+    )
+
+    assert not result.approved
+    assert result.status == "FAILED"
+
+    assert (
+        "MIXED_ABSTENTION_RESPONSE"
+        in result.errors
+    )
+
+
+def test_mixed_abstention_case_whitespace():
+
+    answer = (
+        INSUFFICIENT_EVIDENCE_MESSAGE
+        .lower()
+        .replace(" ", "\n", 1)
+        + " [S1]"
+    )
+
+    result = evaluate_answer_quality(
+        answer,
+        make_context(),
+    )
+
+    assert not result.approved
+    assert result.status == "FAILED"
+
+    assert (
+        "MIXED_ABSTENTION_RESPONSE"
+        in result.errors
+    )
+
+
+def test_exact_abstention_with_evidence():
+
+    result = evaluate_answer_quality(
+        INSUFFICIENT_EVIDENCE_MESSAGE,
+        make_context(),
+    )
+
+    assert result.status == "ABSTAINED"
+    assert not result.approved
+
+
+def test_supported_partial_answer():
+
+    answer = (
+        "Networking revenue grew 51% [S1].\n\n"
+        "The provided evidence does not establish "
+        "total revenue."
+    )
+
+    result = evaluate_answer_quality(
+        answer,
+        make_context(),
+    )
+
+    assert result.approved
+    assert result.status == "PASSED"

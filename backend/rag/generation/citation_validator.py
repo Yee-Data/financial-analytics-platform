@@ -54,6 +54,19 @@ def validate_citations(
             errors=(),
         )
 
+    # Reject mixed or noncanonical abstention responses.
+
+    normalized_answer = " ".join(
+        answer.casefold().split()
+    )
+
+    normalized_abstention = " ".join(
+        INSUFFICIENT_EVIDENCE_MESSAGE.casefold().split()
+    ).rstrip(".")
+
+    if normalized_abstention in normalized_answer:
+        errors.append("MIXED_ABSTENTION_RESPONSE")
+
     if not answer:
 
         errors.append("EMPTY_ANSWER")

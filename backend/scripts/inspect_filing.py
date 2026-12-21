@@ -256,21 +256,3 @@ for metric, value in financial_record.items():
     else:
         print(f"{metric}: {value:,}")
 
-import json
-from pathlib import Path
-
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-
-DOWNLOAD_DIR = PROJECT_ROOT / "data" / "downloads"
-
-manifest_path = DOWNLOAD_DIR / "manifest.json"
-
-with manifest_path.open("r", encoding="utf-8") as file:
-    manifest = json.load(file)
-
-filings = manifest["filings"]
-
-print(f"Total filings: {len(filings)}")
-
-print("\nFIRST MANIFEST RECORD")
-print(json.dumps(filings[0], indent=4))

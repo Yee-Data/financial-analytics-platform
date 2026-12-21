@@ -193,4 +193,13 @@ uv run python -m scripts.validate_filtered_retrieval
 
 PostgreSQL pgvector integration, transactional ingestion, access controls, indexing, database reconciliation and initial vector retrieval validation are complete.
 
-The next implementation phase introduces reusable semantic and keyword retrieval services with Reciprocal Rank Fusion.
+The retrieval layer implements metadata-filtered semantic search,
+PostgreSQL full-text keyword search, and Reciprocal Rank Fusion.
+
+The retrieved evidence supports local LLM generation through Ollama,
+with citation validation, numerical grounding checks, corrective
+generation attempts, and evidence-based abstention.
+
+The financial research pipeline is exposed through FastAPI and
+integrated with a React and TypeScript research interface.
+
